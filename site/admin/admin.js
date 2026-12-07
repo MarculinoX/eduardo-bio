@@ -25,7 +25,25 @@
   }
 
   /* ---------- login ---------- */
-  function showDash(on) { $('#login').hidden = on; $('#dash').hidden = !on; }
+  function showDash(on) {
+    $('#login').hidden = on; $('#dash').hidden = !on;
+    if (on) document.dispatchEvent(new CustomEvent('adm:login'));
+  }
+  // compartilhado com editor.js (mesma senha para orçamentos e edição do site)
+  window.EM_ADMIN = {
+    pass: () => pass,
+    expired() { $('#logout').click(); $('#loginErr').textContent = 'Sessão expirada. Entre de novo.'; }
+  };
+
+  /* ---------- abas: orçamentos | editar site ---------- */
+  function view(v) {
+    $$('[data-view]').forEach(b => b.classList.toggle('on', b.dataset.view === v));
+    $('#viewLeads').hidden = v !== 'leads';
+    $('#viewEditor').hidden = v !== 'editor';
+    if (v === 'editor') document.dispatchEvent(new CustomEvent('adm:editor'));
+    history.replaceState(null, '', v === 'editor' ? '#editar' : location.pathname);
+  }
+  $$('[data-view]').forEach(b => b.addEventListener('click', () => view(b.dataset.view)));
   $('#loginForm').addEventListener('submit', async e => {
     e.preventDefault();
     pass = $('#pass').value;
@@ -33,7 +51,10 @@
     try { leads = await api(); sessionStorage.setItem(KEY, pass); $('#loginErr').textContent = ''; showDash(true); render(); }
     catch (err) { $('#loginErr').textContent = err.status === 401 ? 'Senha incorreta.' : err.message; }
   });
-  $('#logout').addEventListener('click', () => { sessionStorage.removeItem(KEY); pass = ''; leads = []; $('#pass').value = ''; showDash(false); });
+  $('#logout').addEventListener('click', () => {
+    if (window.EM_EDITOR && EM_EDITOR.dirty() && !confirm('Há alterações não salvas no site. Sair mesmo assim?')) return;
+    sessionStorage.removeItem(KEY); pass = ''; leads = []; $('#pass').value = ''; showDash(false);
+  });
 
   /* ---------- dados ---------- */
   async function load() {
@@ -154,4 +175,5 @@
 
   /* ---------- início ---------- */
   if (pass) { showDash(true); load(); } else showDash(false);
+  if (location.hash === '#editar') view('editor');
 })();

@@ -1,12 +1,15 @@
 /* =========================================================
    Eduardo Marculino — link na bio
    ========================================================= */
-/* Conteúdo editável (textos, preços, portfólio) fica em /content/*.json,
-   editado pelo painel /admin/cms/. */
+/* Conteúdo editável (textos, preços, portfólio): o que foi salvo pelo painel /admin/
+   (Netlify Blobs, via /api/conteudo) tem prioridade; o resto vem de /content/*.json. */
 async function loadContent() {
   const names = ['geral', 'servicos', 'portfolio', 'processo', 'faq', 'orcamento'];
+  // conteúdo salvo pelo painel (/admin) tem prioridade; o que faltar vem de content/*.json
+  let saved = null;
+  try { const r = await fetch('/api/conteudo', { cache: 'no-store' }); if (r.ok) saved = await r.json(); } catch {}
   const [geral, servicos, portfolio, processo, faq, orc] = await Promise.all(
-    names.map(n => fetch(`content/${n}.json`, { cache: 'no-cache' }).then(r => {
+    names.map(n => saved && saved[n] && typeof saved[n] === 'object' ? saved[n] : fetch(`content/${n}.json`, { cache: 'no-cache' }).then(r => {
       if (!r.ok) throw new Error(`content/${n}.json: ${r.status}`);
       return r.json();
     })));

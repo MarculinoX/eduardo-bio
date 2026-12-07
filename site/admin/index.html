@@ -38,14 +38,14 @@
     <header class="topbar adm-top">
       <span class="px adm-brand">EM<b>/</b>PAINEL</span>
       <nav class="adm-nav">
-        <a class="chip on" href="#">orçamentos</a>
-        <a class="chip" href="cms/">editar site ↗</a>
+        <button type="button" class="chip on" data-view="leads">orçamentos</button>
+        <button type="button" class="chip" data-view="editor">editar site</button>
         <a class="chip" href="../" target="_blank" rel="noopener">ver site ↗</a>
       </nav>
       <button type="button" class="chip" id="logout">sair</button>
     </header>
 
-    <main class="adm-main">
+    <main class="adm-main" id="viewLeads">
       <section class="stats" id="stats" aria-label="Resumo"></section>
 
       <section class="tools">
@@ -64,8 +64,20 @@
       <p class="muted" id="msg" role="status"></p>
       <section class="leads" id="leads"></section>
     </main>
+
+    <main class="adm-main ed" id="viewEditor" hidden>
+      <nav class="ed-tabs" id="edTabs" aria-label="Partes do site"></nav>
+      <p class="muted" id="edHint"></p>
+      <form class="ed-form" id="edForm" autocomplete="off"></form>
+      <div class="ed-bar" id="edBar">
+        <span class="ed-state" id="edState" role="status">carregando...</span>
+        <button type="button" class="btn small ghost" id="edReset" title="Volta os textos para a versão original dos arquivos">restaurar original</button>
+        <button type="button" class="btn small" id="edSave" disabled>Salvar e publicar ▸</button>
+      </div>
+    </main>
   </div>
 
   <script src="admin.js"></script>
+  <script src="editor.js"></script>
 </body>
 </html>

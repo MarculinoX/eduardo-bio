@@ -1,10 +1,9 @@
 {
   "name": "eduardo-bio",
   "private": true,
-  "description": "Link na bio do Eduardo Marculino — site, painel de orçamentos e CMS",
+  "description": "Link na bio do Eduardo Marculino — site, painel de orçamentos e editor de conteúdo",
   "type": "module",
   "scripts": {
-    "cms": "npx decap-server",
     "serve": "npx serve site"
   },
   "dependencies": {

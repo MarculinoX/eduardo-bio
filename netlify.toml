@@ -21,7 +21,7 @@
     X-Robots-Tag = "noindex, nofollow"
     Cache-Control = "no-store"
 
-# Conteúdo editado pelo CMS: sempre revalida (mudanças aparecem logo após o deploy)
+# Conteúdo original (usado até a primeira publicação pelo painel): sempre revalida
 [[headers]]
   for = "/content/*"
   [headers.values]
