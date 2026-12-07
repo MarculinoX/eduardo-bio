@@ -1,7 +1,11 @@
-# Site estático: sem etapa de build, publica a pasta raiz.
+# Site estático em /site + funções para o painel de orçamentos.
 [build]
-  publish = "."
+  publish = "site"
   command = ""
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "22"
 
 # Segurança básica
 [[headers]]
@@ -10,13 +14,26 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
 
-# Imagens do portfólio: cache longo (troque o nome do arquivo ao atualizar)
+# Painel: fora dos buscadores e sem cache
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
+
+# Conteúdo editado pelo CMS: sempre revalida (mudanças aparecem logo após o deploy)
+[[headers]]
+  for = "/content/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Imagens: cache de 1 semana (troque o nome do arquivo ao atualizar)
 [[headers]]
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=604800"
 
-# CSS e JS: sempre revalida, para mudanças aparecerem logo após o deploy
+# CSS e JS: sempre revalida
 [[headers]]
   for = "/css/*"
   [headers.values]

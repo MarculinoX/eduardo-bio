@@ -1,0 +1,229 @@
+# Decap CMS — cada "Publicar" vira um commit no GitHub e a Netlify atualiza o site.
+backend:
+  name: github
+  repo: MarculinoX/eduardo-bio
+  branch: main
+  commit_messages:
+    update: "Painel: atualiza {{slug}}"
+    uploadMedia: "Painel: envia {{path}}"
+    deleteMedia: "Painel: remove {{path}}"
+
+# para editar no computador sem GitHub: rode "npm run cms" e abra /admin/cms/ local
+local_backend: true
+
+locale: pt
+site_url: /
+display_url: /
+
+# imagens enviadas pelo painel
+media_folder: site/assets/uploads
+public_folder: /assets/uploads
+
+collections:
+  - name: conteudo
+    label: Conteúdo do site
+    editor: { preview: false }
+    files:
+      # ---------------------------------------------------------------
+      - name: geral
+        label: Geral, topo e chamada final
+        file: site/content/geral.json
+        fields:
+          - { name: whatsapp, label: WhatsApp, widget: string, hint: "Só números, com 55 e DDD. Ex.: 5588997054523" }
+          - { name: instagram, label: Instagram, widget: string, hint: "Sem o @" }
+          - { name: status, label: Selo do topo, widget: string, hint: "Ex.: agenda aberta" }
+          - { name: foto, label: Sua foto, widget: image, required: false }
+          - name: hero
+            label: Topo da página
+            widget: object
+            fields:
+              - name: boot
+                label: Linhas do terminal
+                widget: list
+                summary: "{{fields.texto}} {{fields.status}}"
+                fields:
+                  - { name: texto, label: Texto, widget: string }
+                  - { name: status, label: Resultado (em destaque), widget: string, required: false }
+              - { name: chamada, label: Frase acima do título, widget: string }
+              - { name: titulo, label: Título, widget: string, hint: "Use *palavra* para destacar em verde" }
+              - { name: texto, label: Texto de apresentação, widget: text, hint: "Use **palavra** para negrito" }
+              - { name: botao, label: Botão principal, widget: string }
+              - { name: botao_whatsapp, label: Botão do WhatsApp, widget: string }
+              - { name: mensagem_whatsapp, label: Mensagem pronta do WhatsApp, widget: text }
+              - { name: etiquetas, label: Etiquetas na foto (até 2), widget: list, max: 2 }
+          - { name: faixa, label: Faixa animada (itens), widget: list }
+          - name: orcamento
+            label: Textos do orçamento
+            widget: object
+            fields:
+              - { name: titulo, label: Título, widget: text, hint: "Use *frase* para destacar em verde" }
+              - { name: texto, label: Texto, widget: text }
+              - { name: aviso, label: Aviso abaixo do botão, widget: text }
+          - name: final
+            label: Chamada final
+            widget: object
+            fields:
+              - { name: titulo, label: Título, widget: text }
+              - { name: botao, label: Botão principal, widget: string }
+              - { name: botao_whatsapp, label: Botão do WhatsApp, widget: string }
+              - { name: mensagem_whatsapp, label: Mensagem pronta do WhatsApp, widget: text }
+
+      # ---------------------------------------------------------------
+      - name: servicos
+        label: Serviços (o que eu faço)
+        file: site/content/servicos.json
+        fields:
+          - { name: titulo, label: Título da seção, widget: text }
+          - name: items
+            label: Cards
+            widget: list
+            summary: "{{fields.titulo}}"
+            fields:
+              - { name: icone, label: Ícone, widget: string, hint: "Um símbolo curto. Ex.: </>  ↗  ⌕  ▦" }
+              - { name: titulo, label: Título, widget: string }
+              - { name: texto, label: Texto, widget: text }
+              - name: acao
+                label: O link leva para
+                widget: select
+                options:
+                  - { label: Montar orçamento, value: orcamento }
+                  - { label: Portfólio, value: portfolio }
+                  - { label: WhatsApp, value: whatsapp }
+              - { name: link_texto, label: Texto do link, widget: string }
+              - { name: mensagem, label: Mensagem do WhatsApp (se o link for WhatsApp), widget: text, required: false }
+
+      # ---------------------------------------------------------------
+      - name: portfolio
+        label: Portfólio
+        file: site/content/portfolio.json
+        fields:
+          - { name: titulo, label: Título da seção, widget: string }
+          - name: items
+            label: Trabalhos
+            widget: list
+            summary: "{{fields.title}} · {{fields.cat}}"
+            fields:
+              - name: cat
+                label: Tipo
+                widget: select
+                options:
+                  - { label: Arte para redes sociais, value: social }
+                  - { label: Site, value: site }
+              - { name: title, label: Título, widget: string }
+              - { name: tag, label: Etiqueta, widget: string, required: false, hint: "Ex.: Carrossel • Tipografia" }
+              - { name: accent, label: Cor de destaque, widget: string, default: "#00E57A", hint: "Hex. Usada no card quando não há imagem" }
+              - { name: img, label: Imagem da arte (redes sociais), widget: image, required: false }
+              - { name: url, label: Endereço do site, widget: string, required: false, hint: "Sites: abre ao vivo no visualizador" }
+              - { name: thumb, label: Miniatura do card (sites, opcional), widget: image, required: false }
+              - { name: shots_desktop, label: Print da página inteira — desktop, widget: image, required: false, hint: "Use quando o site não abre dentro de outra página" }
+              - { name: shots_mobile, label: Print da página inteira — celular, widget: image, required: false }
+              - { name: client, label: Cliente, widget: string, required: false }
+              - { name: year, label: Ano, widget: string, required: false }
+              - { name: desc, label: Descrição, widget: text, required: false }
+              - { name: services, label: Entregas, widget: list, required: false }
+              - name: budget
+                label: '"Quero um assim" abre o orçamento em'
+                widget: select
+                required: false
+                options:
+                  - { label: Página de links, value: bio }
+                  - { label: Landing page, value: landing }
+                  - { label: Site institucional, value: site }
+              - { name: slot, label: 'Card "o próximo pode ser o seu"', widget: boolean, default: false, required: false }
+
+      # ---------------------------------------------------------------
+      - name: processo
+        label: Como funciona
+        file: site/content/processo.json
+        fields:
+          - { name: titulo, label: Título da seção, widget: text }
+          - name: items
+            label: Fases
+            widget: list
+            summary: "{{fields.titulo}}"
+            fields:
+              - { name: titulo, label: Título, widget: string }
+              - { name: texto, label: Texto, widget: text }
+
+      # ---------------------------------------------------------------
+      - name: faq
+        label: Perguntas frequentes
+        file: site/content/faq.json
+        fields:
+          - { name: titulo, label: Título da seção, widget: string }
+          - name: items
+            label: Perguntas
+            widget: list
+            summary: "{{fields.pergunta}}"
+            fields:
+              - { name: pergunta, label: Pergunta, widget: string }
+              - { name: resposta, label: Resposta, widget: text }
+
+      # ---------------------------------------------------------------
+      - name: orcamento
+        label: Orçamento — preços e opções
+        file: site/content/orcamento.json
+        fields:
+          - { name: installments, label: Parcelas exibidas, widget: number, value_type: int }
+          - { name: expressMultiplier, label: Multiplicador da entrega expressa, widget: number, value_type: float, step: 0.05, hint: "1.25 = +25%" }
+          - name: types
+            label: Tipos de projeto
+            widget: list
+            summary: "{{fields.name}} — R$ {{fields.price}}"
+            fields:
+              - { name: id, label: Código, widget: string, hint: "Sem espaços. Usado pelas seções (bio, landing, site)" }
+              - { name: name, label: Nome, widget: string }
+              - { name: tag, label: Etiqueta, widget: string }
+              - { name: desc, label: Descrição, widget: text }
+              - { name: price, label: Preço base (R$), widget: number, value_type: int }
+              - { name: days, label: Prazo base (dias úteis), widget: number, value_type: float }
+              - { name: base, label: Blocos sempre inclusos, widget: list, hint: "Ex.: hero, footer (ou links, footer)" }
+              - { name: defaults, label: Seções já marcadas ao escolher, widget: list, required: false }
+              - { name: pages_included, label: Páginas inclusas, widget: number, value_type: int, default: 0, hint: "0 = página única" }
+              - { name: pages_extraPrice, label: Preço por página extra, widget: number, value_type: int, default: 0 }
+              - { name: pages_extraDays, label: Dias por página extra, widget: number, value_type: float, default: 0 }
+              - { name: pages_max, label: Máximo de páginas, widget: number, value_type: int, default: 0 }
+          - name: sections
+            label: Seções
+            widget: list
+            summary: "{{fields.name}} — R$ {{fields.price}}"
+            fields:
+              - { name: id, label: Código, widget: string, hint: "Sem espaços. Códigos com desenho próprio na prévia: about, services, portfolio, testimonials, numbers, pricing, video, team, faq, cta, contact" }
+              - { name: name, label: Nome, widget: string }
+              - { name: desc, label: Descrição, widget: string }
+              - { name: price, label: Preço (R$), widget: number, value_type: int }
+              - { name: days, label: Dias úteis, widget: number, value_type: float, step: 0.25 }
+              - { name: max, label: Quantidade máxima, widget: number, value_type: int, default: 1 }
+              - { name: types, label: Aparece em, widget: select, multiple: true, options: [bio, landing, site] }
+          - name: features
+            label: Funcionalidades
+            widget: list
+            summary: "{{fields.name}} — R$ {{fields.price}}"
+            fields:
+              - { name: id, label: Código, widget: string, hint: "Com efeito na prévia: whats, form, maps, anim, seo, pixel, schedule, blog, lang, cms" }
+              - { name: name, label: Nome, widget: string }
+              - { name: desc, label: Descrição, widget: string }
+              - { name: price, label: Preço (R$), widget: number, value_type: int }
+              - { name: days, label: Dias úteis, widget: number, value_type: float, step: 0.25 }
+              - { name: icon, label: Ícone, widget: string }
+              - { name: types, label: Aparece em, widget: select, multiple: true, options: [bio, landing, site] }
+          - name: extras
+            label: Extras
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { name: id, label: Código, widget: string, hint: "express e care têm regras especiais" }
+              - { name: name, label: Nome, widget: string }
+              - { name: desc, label: Descrição, widget: string }
+              - { name: icon, label: Ícone, widget: string }
+              - { name: price, label: Preço (R$), widget: number, value_type: int, default: 0 }
+              - { name: days, label: Dias úteis, widget: number, value_type: float, default: 0 }
+              - { name: multiplier, label: É a entrega expressa (multiplica o total), widget: boolean, default: false }
+              - { name: monthly, label: Valor mensal (R$), widget: number, value_type: int, default: 0, hint: "Use para serviços mensais, como manutenção" }
+          - name: palettes
+            label: Cores da prévia
+            widget: list
+            summary: "{{fields.name}} {{fields.accent}}"
+            fields:
+              - { name: name, label: Nome, widget: string }
+              - { name: accent, label: Cor (hex), widget: string }

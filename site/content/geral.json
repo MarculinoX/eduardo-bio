@@ -1,0 +1,34 @@
+{
+  "whatsapp": "5588997054523",
+  "instagram": "eduardomarculinox",
+  "status": "agenda aberta",
+  "foto": "assets/eduardo.jpg",
+  "hero": {
+    "boot": [
+      { "texto": "> buscando \"seu negócio\" ...... ", "status": "encontrado 🔎" },
+      { "texto": "> landing_pages + sites ....... ", "status": "ok" },
+      { "texto": "> soluções_digitais ........... ", "status": "ok" },
+      { "texto": "> tráfego_pago → clientes ..... ", "status": "ok" },
+      { "texto": "> fale_comigo 👇", "status": "" }
+    ],
+    "chamada": "Seu negócio merece ser encontrado.",
+    "titulo": "Mas ele está sendo *escolhido?*",
+    "texto": "Sou o **Eduardo Marculino**. Crio landing pages, sites e soluções digitais — e faço o tráfego pago que leva clientes até eles.",
+    "botao": "Montar meu site",
+    "botao_whatsapp": "Chamar no WhatsApp",
+    "mensagem_whatsapp": "Olá, Eduardo! Vim pelo seu Instagram e quero conversar sobre um projeto.",
+    "etiquetas": ["web design", "social design"]
+  },
+  "faixa": ["LANDING PAGES", "SITES", "TRÁFEGO PAGO", "SOLUÇÕES DIGITAIS", "DESIGN DE REDES SOCIAIS", "GOOGLE MEU NEGÓCIO"],
+  "orcamento": {
+    "titulo": "Escolha as peças.\n*Veja seu site nascer.*",
+    "texto": "Adicione seções e funcionalidades como num carrinho. A prévia se monta ao lado e o valor atualiza na hora.",
+    "aviso": "Valores são uma estimativa inicial. O orçamento final é confirmado depois de uma conversa rápida sobre o seu projeto."
+  },
+  "final": {
+    "titulo": "Bora tirar seu projeto\nda cabeça?",
+    "botao": "Montar orçamento",
+    "botao_whatsapp": "Falar agora",
+    "mensagem_whatsapp": "Olá, Eduardo! Quero tirar um projeto do papel."
+  }
+}

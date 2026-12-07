@@ -1,0 +1,417 @@
+{
+  "installments": 10,
+  "expressMultiplier": 1.25,
+  "types": [
+    {
+      "id": "bio",
+      "name": "Página de links",
+      "tag": "link na bio",
+      "desc": "Uma página como esta, com a sua cara, para o link do Instagram.",
+      "price": 290,
+      "days": 3,
+      "base": [
+        "links",
+        "footer"
+      ],
+      "defaults": [
+        "about"
+      ],
+      "pages_included": 0,
+      "pages_extraPrice": 0,
+      "pages_extraDays": 0,
+      "pages_max": 0
+    },
+    {
+      "id": "landing",
+      "name": "Landing page",
+      "tag": "1 página que converte",
+      "desc": "Página única focada em transformar visita em contato ou venda.",
+      "price": 690,
+      "days": 7,
+      "base": [
+        "hero",
+        "footer"
+      ],
+      "defaults": [
+        "about",
+        "services",
+        "testimonials",
+        "cta",
+        "contact"
+      ],
+      "pages_included": 0,
+      "pages_extraPrice": 0,
+      "pages_extraDays": 0,
+      "pages_max": 0
+    },
+    {
+      "id": "site",
+      "name": "Site institucional",
+      "tag": "até 3 páginas inclusas",
+      "desc": "Presença completa: home, sobre, contato e o que mais precisar.",
+      "price": 1490,
+      "days": 15,
+      "base": [
+        "hero",
+        "footer"
+      ],
+      "defaults": [
+        "about",
+        "services",
+        "portfolio",
+        "testimonials",
+        "contact"
+      ],
+      "pages_included": 3,
+      "pages_extraPrice": 220,
+      "pages_extraDays": 2,
+      "pages_max": 12
+    }
+  ],
+  "sections": [
+    {
+      "id": "about",
+      "name": "Sobre",
+      "desc": "Sua história e o que te diferencia.",
+      "price": 90,
+      "days": 0.5,
+      "max": 1,
+      "types": [
+        "bio",
+        "landing",
+        "site"
+      ]
+    },
+    {
+      "id": "services",
+      "name": "Serviços",
+      "desc": "Cards com o que você oferece.",
+      "price": 120,
+      "days": 1,
+      "max": 3,
+      "types": [
+        "landing",
+        "site"
+      ]
+    },
+    {
+      "id": "portfolio",
+      "name": "Portfólio / Galeria",
+      "desc": "Fotos dos seus trabalhos ou produtos.",
+      "price": 140,
+      "days": 1,
+      "max": 2,
+      "types": [
+        "bio",
+        "landing",
+        "site"
+      ]
+    },
+    {
+      "id": "testimonials",
+      "name": "Depoimentos",
+      "desc": "Prova social: clientes falando de você.",
+      "price": 110,
+      "days": 0.5,
+      "max": 1,
+      "types": [
+        "landing",
+        "site"
+      ]
+    },
+    {
+      "id": "numbers",
+      "name": "Números",
+      "desc": "Resultados e conquistas em destaque.",
+      "price": 70,
+      "days": 0.5,
+      "max": 1,
+      "types": [
+        "landing",
+        "site"
+      ]
+    },
+    {
+      "id": "pricing",
+      "name": "Planos e preços",
+      "desc": "Tabela comparativa de pacotes.",
+      "price": 130,
+      "days": 1,
+      "max": 1,
+      "types": [
+        "landing",
+        "site"
+      ]
+    },
+    {
+      "id": "video",
+      "name": "Vídeo",
+      "desc": "Apresentação em vídeo incorporado.",
+      "price": 90,
+      "days": 0.5,
+      "max": 2,
+      "types": [
+        "bio",
+        "landing",
+        "site"
+      ]
+    },
+    {
+      "id": "team",
+      "name": "Equipe",
+      "desc": "Quem faz o seu negócio acontecer.",
+      "price": 100,
+      "days": 0.5,
+      "max": 1,
+      "types": [
+        "landing",
+        "site"
+      ]
+    },
+    {
+      "id": "faq",
+      "name": "Perguntas frequentes",
+      "desc": "Quebra objeções antes do contato.",
+      "price": 80,
+      "days": 0.5,
+      "max": 1,
+      "types": [
+        "landing",
+        "site"
+      ]
+    },
+    {
+      "id": "cta",
+      "name": "Chamada para ação",
+      "desc": "Faixa de destaque com botão de contato.",
+      "price": 50,
+      "days": 0.25,
+      "max": 3,
+      "types": [
+        "landing",
+        "site"
+      ]
+    },
+    {
+      "id": "contact",
+      "name": "Contato",
+      "desc": "Endereço, horários e canais.",
+      "price": 90,
+      "days": 0.5,
+      "max": 1,
+      "types": [
+        "bio",
+        "landing",
+        "site"
+      ]
+    }
+  ],
+  "features": [
+    {
+      "id": "whats",
+      "name": "Botão flutuante de WhatsApp",
+      "desc": "Sempre à vista, a um toque.",
+      "price": 60,
+      "days": 0,
+      "icon": "◉",
+      "types": [
+        "bio",
+        "landing",
+        "site"
+      ]
+    },
+    {
+      "id": "form",
+      "name": "Formulário de contato",
+      "desc": "Leads chegando no seu e-mail.",
+      "price": 120,
+      "days": 1,
+      "icon": "▤",
+      "types": [
+        "landing",
+        "site"
+      ]
+    },
+    {
+      "id": "maps",
+      "name": "Mapa do Google",
+      "desc": "Cliente chega até você sem erro.",
+      "price": 60,
+      "days": 0,
+      "icon": "◎",
+      "types": [
+        "landing",
+        "site"
+      ]
+    },
+    {
+      "id": "anim",
+      "name": "Animações premium",
+      "desc": "Movimento que prende a atenção.",
+      "price": 220,
+      "days": 2,
+      "icon": "✦",
+      "types": [
+        "bio",
+        "landing",
+        "site"
+      ]
+    },
+    {
+      "id": "seo",
+      "name": "SEO básico",
+      "desc": "Preparado para aparecer no Google.",
+      "price": 150,
+      "days": 1,
+      "icon": "⌕",
+      "types": [
+        "landing",
+        "site"
+      ]
+    },
+    {
+      "id": "pixel",
+      "name": "Pixel Meta + Analytics",
+      "desc": "Meça visitas e rode anúncios melhor.",
+      "price": 120,
+      "days": 0.5,
+      "icon": "▥",
+      "types": [
+        "bio",
+        "landing",
+        "site"
+      ]
+    },
+    {
+      "id": "schedule",
+      "name": "Agendamento online",
+      "desc": "Cliente marca horário sozinho.",
+      "price": 380,
+      "days": 3,
+      "icon": "▦",
+      "types": [
+        "landing",
+        "site"
+      ]
+    },
+    {
+      "id": "blog",
+      "name": "Blog",
+      "desc": "Conteúdo que atrai visitas do Google.",
+      "price": 450,
+      "days": 3,
+      "icon": "✎",
+      "types": [
+        "site"
+      ]
+    },
+    {
+      "id": "lang",
+      "name": "Versão em inglês",
+      "desc": "Site bilíngue PT | EN.",
+      "price": 350,
+      "days": 3,
+      "icon": "⇄",
+      "types": [
+        "landing",
+        "site"
+      ]
+    },
+    {
+      "id": "cms",
+      "name": "Painel para editar textos",
+      "desc": "Você mesmo atualiza o conteúdo.",
+      "price": 600,
+      "days": 4,
+      "icon": "⚙",
+      "types": [
+        "landing",
+        "site"
+      ]
+    }
+  ],
+  "extras": [
+    {
+      "id": "copy",
+      "name": "Textos persuasivos (copy)",
+      "desc": "Eu escrevo os textos da página.",
+      "icon": "✍",
+      "price": 250,
+      "days": 2,
+      "multiplier": false,
+      "monthly": 0
+    },
+    {
+      "id": "domain",
+      "name": "Domínio + hospedagem (1º ano)",
+      "desc": "Tudo no ar sem você se preocupar.",
+      "icon": "◍",
+      "price": 240,
+      "days": 0,
+      "multiplier": false,
+      "monthly": 0
+    },
+    {
+      "id": "social",
+      "name": "Kit de artes de lançamento",
+      "desc": "3 posts + 3 stories anunciando o site.",
+      "icon": "▦",
+      "price": 180,
+      "days": 1,
+      "multiplier": false,
+      "monthly": 0
+    },
+    {
+      "id": "ads",
+      "name": "Setup de tráfego pago",
+      "desc": "Campanha no Instagram/Google pronta para trazer clientes.",
+      "icon": "↗",
+      "price": 350,
+      "days": 2,
+      "multiplier": false,
+      "monthly": 0
+    },
+    {
+      "id": "express",
+      "name": "Entrega expressa",
+      "desc": "Prioridade na fila: prazo reduzido.",
+      "icon": "»",
+      "price": 0,
+      "days": 0,
+      "multiplier": true,
+      "monthly": 0
+    },
+    {
+      "id": "care",
+      "name": "Manutenção mensal",
+      "desc": "Atualizações, backup e suporte.",
+      "icon": "♥",
+      "price": 0,
+      "days": 0,
+      "multiplier": false,
+      "monthly": 79
+    }
+  ],
+  "palettes": [
+    {
+      "name": "Verde",
+      "accent": "#00E57A"
+    },
+    {
+      "name": "Azul",
+      "accent": "#3D5AFE"
+    },
+    {
+      "name": "Coral",
+      "accent": "#FF6B5A"
+    },
+    {
+      "name": "Dourado",
+      "accent": "#F5B841"
+    },
+    {
+      "name": "Lilás",
+      "accent": "#A77BFF"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "titulo": "Do clique ao site no ar\nem 4 fases.",
+  "items": [
+    { "titulo": "Briefing", "texto": "Você monta o orçamento aqui e a gente alinha os detalhes no WhatsApp." },
+    { "titulo": "Design", "texto": "Você aprova o visual antes de uma linha de código ser escrita." },
+    { "titulo": "Desenvolvimento", "texto": "Seu site ganha vida: rápido, responsivo e pronto para converter." },
+    { "titulo": "No ar", "texto": "Publicação, testes e orientação para você usar sem dor de cabeça." }
+  ]
+}

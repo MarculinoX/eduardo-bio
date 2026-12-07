@@ -792,3 +792,6 @@ kbd { font-family: var(--mono); font-size: 10px; border: 1px solid var(--line); 
 }
 [data-theme="light"] .to-top { box-shadow: 4px 4px 0 var(--ink); }
 @media (max-width: 1020px) { body.has-cart .to-top { bottom: calc(86px + env(safe-area-inset-bottom)); } }
+
+/* campo invisível contra robôs (honeypot) */
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }

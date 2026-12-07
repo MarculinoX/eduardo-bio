@@ -10,3 +10,6 @@ desktop.ini
 
 # Netlify CLI
 .netlify/
+
+# dependências
+node_modules/

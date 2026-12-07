@@ -1,0 +1,72 @@
+/* Painel de orçamentos — usa os tokens de ../css/style.css */
+body.adm { min-height: 100vh; background: var(--bg); }
+.muted { color: var(--muted); font-size: 13px; }
+
+/* login */
+.login { min-height: 100vh; display: grid; place-items: center; padding: 20px; }
+.login[hidden] { display: none; }
+.login-box { width: min(380px, 100%); background: var(--bg2); padding: 34px 30px; display: grid; gap: 16px; }
+.login-name { color: var(--gtext); font-size: 9px; }
+.login-box h1 { font-size: 40px; }
+.err { color: #FF6B5A; font-size: 13px; min-height: 1em; }
+
+/* topo */
+.adm-top { gap: 16px; flex-wrap: wrap; }
+.adm-brand { font-size: 11px; }
+.adm-brand b { color: var(--gtext); margin: 0 4px; }
+.adm-nav { display: flex; gap: 8px; margin-left: auto; flex-wrap: wrap; }
+.adm-nav .chip { font-size: 12px; }
+
+.adm-main { max-width: 1180px; margin: 0 auto; padding: 28px var(--pad) 80px; display: grid; gap: 22px; }
+
+/* resumo */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.stat { background: var(--bg2); border: 2px solid var(--line); padding: 16px 18px; display: grid; gap: 6px; }
+.stat .px { font-size: 8px; color: var(--muted); }
+.stat strong { font-family: var(--mono); font-weight: 700; font-size: 24px; font-variant-numeric: tabular-nums; }
+.stat.hl strong { color: var(--gtext); }
+
+/* ferramentas */
+.tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.tools .filters { flex-wrap: wrap; }
+.tools .chip { font-size: 12px; }
+.search {
+  flex: 1; min-width: 200px; background: var(--bg2); border: 2px solid var(--line); padding: 9px 12px; outline: 0;
+}
+.search:focus { border-color: var(--green); }
+
+/* cards de orçamento */
+.leads { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: 14px; }
+.lead { background: var(--bg2); border: 2px solid var(--line); padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+.lead[data-status="novo"] { border-color: var(--green); }
+.lead[data-status="fechado"] { border-color: var(--blue); }
+.lead[data-status="perdido"] { opacity: .6; }
+.lead-head { display: flex; justify-content: space-between; gap: 12px; align-items: start; }
+.lead-head .px { font-size: 8px; color: var(--muted); display: block; margin-bottom: 6px; }
+.lead-head h3 { font-size: 22px; }
+.lead-head small { color: var(--muted); font-size: 12px; display: block; margin-top: 2px; }
+.lead-val { text-align: right; }
+.lead-val strong { font-family: var(--mono); font-weight: 700; font-size: 22px; color: var(--gtext); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lead-val small { display: block; color: var(--muted); font-size: 11px; }
+.badge { font-family: var(--press); font-size: 7px; padding: 4px 6px; background: var(--green); color: var(--ink); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-size: 11px; padding: 3px 7px; border: 1px solid var(--line); color: var(--text2); }
+.tag.f { border-style: dashed; }
+.tag.x { border-color: var(--blue); }
+.meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 8px; font-size: 12px; }
+.meta span { display: block; font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.note { font-size: 13px; color: var(--text2); border-left: 3px solid var(--line); padding-left: 10px; white-space: pre-wrap; }
+.obs { width: 100%; background: var(--bg); border: 2px solid var(--line); padding: 8px 10px; font-size: 12px; resize: vertical; min-height: 54px; outline: 0; }
+.obs:focus { border-color: var(--green); }
+.lead-foot { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: auto; }
+.lead-foot select {
+  background: var(--bg); border: 2px solid var(--line); padding: 7px 8px; font-size: 12px; cursor: pointer;
+}
+.lead-foot .del { margin-left: auto; background: transparent; border: 0; color: var(--muted); cursor: pointer; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
+.lead-foot .del:hover { color: #FF6B5A; }
+.empty-adm { grid-column: 1 / -1; text-align: center; padding: 60px 20px; color: var(--muted); border: 2px dashed var(--line); }
+
+@media (max-width: 760px) {
+  .stats { grid-template-columns: 1fr 1fr; }
+  .adm-nav { order: 3; width: 100%; margin: 0; }
+}

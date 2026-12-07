@@ -1,0 +1,10 @@
+{
+  "titulo": "Perguntas frequentes",
+  "items": [
+    { "pergunta": "O valor do orçamento é o valor final?", "resposta": "É uma estimativa bem próxima. Depois de uma conversa rápida sobre o seu projeto, eu confirmo o valor e o prazo por escrito antes de começar." },
+    { "pergunta": "Preciso ter domínio e hospedagem?", "resposta": "Não. Se você ainda não tem, posso cuidar disso para você — é só marcar o extra \"Domínio + hospedagem\" no orçamento." },
+    { "pergunta": "Vou conseguir alterar o site depois?", "resposta": "Sim. Você pode contratar o painel para editar textos ou a manutenção mensal, e eu faço as atualizações por você." },
+    { "pergunta": "O site funciona bem no celular?", "resposta": "Todo projeto é pensado primeiro para o celular, que é de onde vem a maior parte das visitas — principalmente de quem chega pelo Instagram." },
+    { "pergunta": "Você também faz as artes do Instagram?", "resposta": "Faço. Posts, carrosséis e stories com a identidade do seu negócio. Me chama no WhatsApp para montarmos um pacote." }
+  ]
+}

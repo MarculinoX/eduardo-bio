@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Painel — Eduardo Marculino</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%230B0F1A'/%3E%3Cpath d='M1 1h3v1H2v1h2v1H2v1h2v1H1z' fill='%23EEF1F8'/%3E%3Cpath d='M5 1h1v1h1v5H6V2H5z' fill='%2300E57A'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Pixelify+Sans:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="admin.css">
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem('em-theme') || 'dark'; } catch (e) {}
+    document.documentElement.dataset.motion = 'on';
+  </script>
+</head>
+<body class="adm">
+
+  <!-- ===== LOGIN ===== -->
+  <main class="login" id="login">
+    <form class="login-box notch" id="loginForm">
+      <p class="px login-name">ADMIN.EXE</p>
+      <h1>Painel</h1>
+      <p class="muted">Orçamentos recebidos e edição do site.</p>
+      <label class="field">
+        <span>senha</span>
+        <input id="pass" type="password" required autocomplete="current-password" autofocus>
+      </label>
+      <p class="err" id="loginErr" role="alert"></p>
+      <button class="btn" type="submit">Entrar <span aria-hidden="true">▸</span></button>
+    </form>
+  </main>
+
+  <!-- ===== PAINEL ===== -->
+  <div class="dash" id="dash" hidden>
+    <header class="topbar adm-top">
+      <span class="px adm-brand">EM<b>/</b>PAINEL</span>
+      <nav class="adm-nav">
+        <a class="chip on" href="#">orçamentos</a>
+        <a class="chip" href="cms/">editar site ↗</a>
+        <a class="chip" href="../" target="_blank" rel="noopener">ver site ↗</a>
+      </nav>
+      <button type="button" class="chip" id="logout">sair</button>
+    </header>
+
+    <main class="adm-main">
+      <section class="stats" id="stats" aria-label="Resumo"></section>
+
+      <section class="tools">
+        <div class="filters" id="filters" role="group" aria-label="Filtrar por status">
+          <button class="chip on" data-st="">todos</button>
+          <button class="chip" data-st="novo">novos</button>
+          <button class="chip" data-st="contato">em contato</button>
+          <button class="chip" data-st="fechado">fechados</button>
+          <button class="chip" data-st="perdido">perdidos</button>
+        </div>
+        <input class="search" id="search" type="search" placeholder="buscar nome, negócio, telefone..." aria-label="Buscar">
+        <button type="button" class="btn small ghost" id="refresh">atualizar</button>
+        <button type="button" class="btn small ghost" id="csv">exportar CSV</button>
+      </section>
+
+      <p class="muted" id="msg" role="status"></p>
+      <section class="leads" id="leads"></section>
+    </main>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

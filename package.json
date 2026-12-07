@@ -1,0 +1,13 @@
+{
+  "name": "eduardo-bio",
+  "private": true,
+  "description": "Link na bio do Eduardo Marculino — site, painel de orçamentos e CMS",
+  "type": "module",
+  "scripts": {
+    "cms": "npx decap-server",
+    "serve": "npx serve site"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "titulo": "Design que trabalha\nenquanto você atende.",
+  "items": [
+    {
+      "icone": "</>",
+      "titulo": "Sites & landing pages",
+      "texto": "Páginas rápidas, bonitas no celular e pensadas para levar o visitante até o botão de contato.",
+      "acao": "orcamento",
+      "link_texto": "montar o meu",
+      "mensagem": ""
+    },
+    {
+      "icone": "↗",
+      "titulo": "Tráfego pago",
+      "texto": "Anúncios no Instagram, Facebook e Google que levam as pessoas certas até a sua página — e viram clientes.",
+      "acao": "whatsapp",
+      "link_texto": "quero clientes",
+      "mensagem": "Olá, Eduardo! Quero saber mais sobre tráfego pago para o meu negócio."
+    },
+    {
+      "icone": "⌕",
+      "titulo": "Presença no Google",
+      "texto": "Perfil no Google Meu Negócio e SEO básico para você aparecer quando alguém procura pelo que você vende.",
+      "acao": "whatsapp",
+      "link_texto": "quero aparecer",
+      "mensagem": "Olá, Eduardo! Quero aparecer no Google. Pode me ajudar?"
+    },
+    {
+      "icone": "▦",
+      "titulo": "Artes para redes sociais",
+      "texto": "Posts, carrosséis e stories com identidade, para seu perfil passar confiança antes da primeira mensagem.",
+      "acao": "portfolio",
+      "link_texto": "ver artes",
+      "mensagem": ""
+    }
+  ]
+}

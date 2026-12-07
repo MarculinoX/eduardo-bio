@@ -1,9 +1,50 @@
 /* =========================================================
    Eduardo Marculino — link na bio
    ========================================================= */
-(() => {
+/* Conteúdo editável (textos, preços, portfólio) fica em /content/*.json,
+   editado pelo painel /admin/cms/. */
+async function loadContent() {
+  const names = ['geral', 'servicos', 'portfolio', 'processo', 'faq', 'orcamento'];
+  const [geral, servicos, portfolio, processo, faq, orc] = await Promise.all(
+    names.map(n => fetch(`content/${n}.json`, { cache: 'no-cache' }).then(r => {
+      if (!r.ok) throw new Error(`content/${n}.json: ${r.status}`);
+      return r.json();
+    })));
+  const list = v => Array.isArray(v) ? v.filter(x => x !== '' && x != null) : [];
+  return {
+    whatsapp: String(geral.whatsapp || '').replace(/\D/g, ''),
+    instagram: String(geral.instagram || '').replace(/^@/, ''),
+    installments: +orc.installments || 1,
+    expressMultiplier: +orc.expressMultiplier || 1,
+    types: list(orc.types).map(t => ({
+      ...t, base: list(t.base),
+      defaults: Object.fromEntries(list(t.defaults).map(id => [id, 1])),
+      pages: +t.pages_included > 0
+        ? { included: +t.pages_included, extraPrice: +t.pages_extraPrice || 0, extraDays: +t.pages_extraDays || 0, max: +t.pages_max || +t.pages_included }
+        : null
+    })),
+    sections: list(orc.sections).map(x => ({ ...x, max: +x.max || 1, types: list(x.types) })),
+    features: list(orc.features).map(x => ({ ...x, types: list(x.types) })),
+    extras: list(orc.extras).map(x => ({ ...x, multiplier: !!x.multiplier, monthly: +x.monthly || 0 })),
+    palettes: list(orc.palettes),
+    portfolio: list(portfolio.items).map(p => {
+      const shots = (p.shots_desktop || p.shots_mobile) ? { desktop: p.shots_desktop || '', mobile: p.shots_mobile || '' } : null;
+      return {
+        cat: p.cat || 'social', title: p.title || '', tag: p.tag || '', accent: p.accent || '#00E57A',
+        img: p.img || '', url: p.url || '', thumb: p.thumb || '', shots,
+        client: p.client || '', year: p.year || '', desc: p.desc || '',
+        services: list(p.services), budget: p.budget || '', slot: !!p.slot
+      };
+    }),
+    text: { geral, servicos, portfolio, processo, faq }
+  };
+}
+
+(async () => {
   'use strict';
-  const C = window.EM_CONFIG;
+  let C;
+  try { C = await loadContent(); }
+  catch (err) { console.error('Falha ao carregar o conteúdo', err); return; }
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const root = document.documentElement;
@@ -13,6 +54,68 @@
   const BRL2 = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 2 });
   const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
   const waLink = text => `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(text)}`;
+
+  /* ---------------- textos editáveis ---------------- */
+  // formatação simples: **negrito**, *destaque verde*, quebra de linha
+  const fmt = t => esc(t || '')
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g, '<em>$1</em>')
+    .replace(/\n/g, '<br>');
+  (function renderText() {
+    const g = C.text.geral, h = g.hero || {};
+    const set = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
+    set('cStatus', esc(g.status || ''));
+    set('cHero', `<span class="h-small">${fmt(h.chamada)}</span>${fmt(h.titulo)}`);
+    set('cLead', fmt(h.texto));
+    set('cBtn', esc(h.botao || 'Montar meu site'));
+    set('cBtnWa', esc(h.botao_whatsapp || 'Chamar no WhatsApp'));
+    $('#cBtnWa').dataset.wa = h.mensagem_whatsapp || 'Olá, Eduardo!';
+    set('cIgHandle', '@' + esc(C.instagram));
+    const tags = h.etiquetas || [];
+    set('cTag1', esc(tags[0] || '')); $('#cTag1').hidden = !tags[0];
+    set('cTag2', esc(tags[1] || '')); $('#cTag2').hidden = !tags[1];
+    if (g.foto) {
+      const img = $('#cFoto');
+      img.addEventListener('load', () => { img.hidden = false; });
+      img.addEventListener('error', () => img.remove());
+      img.src = g.foto;
+    }
+    set('cFaixa', (g.faixa || []).map(t => `<span>${esc(t)}</span><i>✦</i>`).join(''));
+
+    const sv = C.text.servicos;
+    set('cSvcTitle', fmt(sv.titulo));
+    set('cServices', (sv.items || []).map(it => {
+      const href = it.acao === 'portfolio' ? '#portfolio' : it.acao === 'whatsapp' ? '#' : '#orcamento';
+      const wa = it.acao === 'whatsapp' ? ` data-wa="${esc(it.mensagem || 'Olá, Eduardo!')}"` : '';
+      return `<article class="svc notch reveal">
+        <span class="svc-ico px">${esc(it.icone || '✦')}</span>
+        <h3>${esc(it.titulo)}</h3><p>${fmt(it.texto)}</p>
+        <a href="${href}"${wa} class="link">${esc(it.link_texto || 'saiba mais')} →</a></article>`;
+    }).join(''));
+
+    set('cPfTitle', fmt(C.text.portfolio.titulo || 'Trabalhos recentes'));
+
+    const o = g.orcamento || {};
+    set('cBudgetTitle', fmt(o.titulo));
+    set('cBudgetText', fmt(o.texto));
+    set('cBudgetNote', fmt(o.aviso));
+
+    const pr = C.text.processo;
+    set('cProcTitle', fmt(pr.titulo));
+    set('cProcess', (pr.items || []).map((it, i) =>
+      `<li class="reveal"><span class="px">FASE ${i + 1}</span><h3>${esc(it.titulo)}</h3><p>${fmt(it.texto)}</p></li>`).join(''));
+
+    const fq = C.text.faq;
+    set('cFaqTitle', fmt(fq.titulo));
+    set('cFaq', (fq.items || []).map(it =>
+      `<details><summary>${esc(it.pergunta)}</summary><p>${fmt(it.resposta)}</p></details>`).join(''));
+
+    const f = g.final || {};
+    set('cFinalTitle', fmt(f.titulo));
+    set('cFinalBtn', esc(f.botao || 'Montar orçamento'));
+    set('cFinalWa', esc(f.botao_whatsapp || 'Falar agora'));
+    $('#cFinalWa').dataset.wa = f.mensagem_whatsapp || 'Olá, Eduardo!';
+  })();
 
   /* ---------------- links externos ---------------- */
   $$('[data-wa]').forEach(a => { a.href = waLink(a.dataset.wa); a.target = '_blank'; a.rel = 'noopener'; });
@@ -68,13 +171,8 @@
   /* ---------------- terminal de boot ---------------- */
   (function boot() {
     const el = $('#boot');
-    const lines = [
-      ['> buscando "seu negócio" ...... ', 'encontrado 🔎'],
-      ['> landing_pages + sites ....... ', 'ok'],
-      ['> soluções_digitais ........... ', 'ok'],
-      ['> tráfego_pago → clientes ..... ', 'ok'],
-      ['> fale_comigo 👇', '']
-    ];
+    const lines = ((C.text.geral.hero || {}).boot || []).map(l => [l.texto || '', l.status || '']);
+    if (!lines.length) return;
     if (reduce) { el.innerHTML = lines.map(l => esc(l[0]) + (l[1] ? `<span class="hl">${l[1]}</span>` : '')).join('\n') + '<span class="cursor"></span>'; return; }
     let li = 0, ci = 0, out = '';
     const step = () => {
@@ -413,7 +511,9 @@
   const fresh = typeId => ({ type: typeId, sections: { ...typeById(typeId).defaults }, features: ['whats'], extras: [], pages: 0, palette: 0, biz: '' });
   let S;
   try { S = JSON.parse(localStorage.getItem(KEY)) || null; } catch { S = null; }
-  if (!S || !typeById(S.type)) S = fresh('landing');
+  const firstType = () => (typeById('landing') || C.types[0]).id;
+  if (!S || !typeById(S.type)) S = fresh(firstType());
+  if (!C.palettes[S.palette]) S.palette = 0;
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
 
   const T = () => typeById(S.type);
@@ -447,8 +547,11 @@
     footer: c => `<div class="g3">${rep(3, () => `<div>${lns('m', 's', 's')}</div>`)}</div>${c.badges.length ? `<div style="margin-top:10px">${c.badges.map(b => `<span class="badge-w">${b} ✓</span>`).join('')}</div>` : ''}`
   };
   const LABEL = { hero: 'topo', links: 'links', about: 'sobre', services: 'serviços', numbers: 'números', portfolio: 'portfólio', video: 'vídeo', team: 'equipe', testimonials: 'depoimentos', pricing: 'planos', schedule: 'agenda', blog: 'blog', faq: 'faq', cta: 'cta', contact: 'contato', footer: 'rodapé' };
+  // seção criada no painel sem desenho próprio: bloco genérico
+  const generic = () => `<div class="ln t c" style="width:40%"></div>${lns('m c')}<div class="g3" style="margin-top:12px">${rep(3, `<div class="card">${lns('m', 'f', 'l')}</div>`)}</div>`;
+  const labelOf = id => LABEL[id] || ((C.sections.find(s => s.id === id) || {}).name || id).toLowerCase();
   const block = (id, c, i = 0, key = id) =>
-    `<div class="wf${id === 'cta' ? ' ctaw' : ''}${id === 'footer' ? ' foot-w' : ''}" data-key="${key}"><span class="tagname">${LABEL[id]}</span>${TPL[id](c, i)}</div>`;
+    `<div class="wf${id === 'cta' ? ' ctaw' : ''}${id === 'footer' ? ' foot-w' : ''}" data-key="${key}"><span class="tagname">${esc(labelOf(id))}</span>${(TPL[id] || generic)(c, i)}</div>`;
 
   /* ---------- montagem das opções ---------- */
   function renderTypes() {
@@ -495,7 +598,7 @@
   function renderExtras() {
     $('#optExtras').innerHTML = C.extras.map(x => {
       const txt = x.multiplier ? `+${Math.round((C.expressMultiplier - 1) * 100)}%` : x.monthly ? `${BRL.format(x.monthly)}/mês` : '+' + BRL.format(x.price);
-      const icon = { copy: '✍', domain: '◍', social: '▦', ads: '↗', express: '»', care: '♥' }[x.id];
+      const icon = x.icon || '+';
       return toggleHTML({ ...x, icon }, S.extras.includes(x.id), 'data-ex', txt);
     }).join('');
   }
@@ -529,7 +632,8 @@
   }
 
   /* ---------- prévia ---------- */
-  const ORDER = ['links', 'hero', 'about', 'services', 'cta#0', 'numbers', 'portfolio', 'video', 'team', 'testimonials', 'cta#1', 'pricing', 'schedule', 'blog', 'faq', 'cta#2', 'contact', 'footer'];
+  const ORDER = ['links', 'hero', 'about', 'services', 'cta#0', 'numbers', 'portfolio', 'video', 'team', 'testimonials', 'cta#1', 'pricing', 'schedule', 'blog', 'faq', 'cta#2', '*novas', 'contact', 'footer'];
+  const KNOWN = new Set(ORDER.map(s => s.split('#')[0]));
   let prevKeys = new Set(), firstPaint = true;
   function renderPreview() {
     const t = T(), body = $('#pvBody'), pal = C.palettes[S.palette];
@@ -544,6 +648,13 @@
 
     let html = '', keys = [];
     ORDER.forEach(slot => {
+      if (slot === '*novas') {   // seções criadas no painel entram antes do contato
+        [...want].filter(id => !KNOWN.has(id)).forEach(id => {
+          const q = S.sections[id] || 1;
+          for (let i = 0; i < q; i++) { const k = `${id}-${i}`; keys.push(k); html += block(id, ctx, i, k); }
+        });
+        return;
+      }
       const [id, n] = slot.split('#');
       if (!want.has(id)) return;
       if (id === 'cta') {
@@ -646,7 +757,7 @@
   bizIn.value = S.biz;
   bizIn.addEventListener('input', () => { S.biz = bizIn.value.trim(); update({ options: false }); });
 
-  $('#resetBtn').addEventListener('click', () => { S = fresh('landing'); bizIn.value = ''; prevKeys = new Set(); update(); $('#orcamento').scrollIntoView(); });
+  $('#resetBtn').addEventListener('click', () => { S = fresh(firstType()); bizIn.value = ''; prevKeys = new Set(); update(); $('#orcamento').scrollIntoView(); });
 
   $$('.device-toggle .chip').forEach(ch => ch.addEventListener('click', () => {
     $$('.device-toggle .chip').forEach(c => c.classList.toggle('on', c === ch));
@@ -687,7 +798,19 @@
     out.push(`*Prazo estimado:* ~${r.days} dias úteis`);
     if (note) out.push('', `*Observações:* ${note}`);
     const msg = out.join('\n');
-    window.open(waLink(msg), '_blank', 'noopener');
+    window.open(waLink(msg), '_blank', 'noopener');   // abre primeiro (evita bloqueio de pop-up)
+
+    // registra o orçamento no painel /admin/ (não bloqueia o envio)
+    const lead = {
+      name, note, phone: $('#clientPhone').value.trim(), website: $('#clientWebsite').value,
+      biz: S.biz, type: t.name, pages: t.pages ? t.pages.included + S.pages : null,
+      palette: C.palettes[S.palette].name, sections: secs, features: feats, extras,
+      total: r.total, monthly: r.monthly, days: r.days
+    };
+    try {
+      fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead), keepalive: true })
+        .catch(() => {});
+    } catch {}
   });
 
   update();
