@@ -173,6 +173,24 @@
     a.click(); URL.revokeObjectURL(a.href);
   });
 
+  /* ---------- selo "Powered by Netlify": reserva a altura dele no pé da tela ---------- */
+  (() => {
+    let ro = null, cur = null;
+    const fit = () => {
+      const h = cur && cur.isConnected && cur.offsetWidth ? Math.ceil(cur.getBoundingClientRect().height) : 0;
+      document.documentElement.style.setProperty('--nl', h + 'px');
+    };
+    const watch = () => {
+      const f = document.getElementById('nl-badge-frame');
+      if (f === cur) return;
+      ro && ro.disconnect(); cur = f;
+      if (f && 'ResizeObserver' in window) { ro = new ResizeObserver(fit); ro.observe(f); }
+      fit();
+    };
+    new MutationObserver(watch).observe(document.body, { childList: true });
+    watch();
+  })();
+
   /* ---------- início ---------- */
   if (pass) { showDash(true); load(); } else showDash(false);
   if (location.hash === '#editar') view('editor');

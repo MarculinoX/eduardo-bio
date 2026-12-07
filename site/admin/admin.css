@@ -17,7 +17,7 @@ body.adm { min-height: 100vh; background: var(--bg); }
 .adm-nav { display: flex; gap: 8px; margin-left: auto; flex-wrap: wrap; }
 .adm-nav .chip { font-size: 12px; }
 
-.adm-main { max-width: 1180px; margin: 0 auto; padding: 28px var(--pad) 80px; display: grid; gap: 22px; }
+.adm-main { max-width: 1180px; margin: 0 auto; padding: 28px var(--pad) calc(80px + var(--nl)); display: grid; gap: 22px; }
 
 /* resumo */
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
@@ -74,7 +74,7 @@ body.adm { min-height: 100vh; background: var(--bg); }
 /* ===== editor do site ===== */
 .adm-nav button.chip { cursor: pointer; }
 .adm-main[hidden] { display: none; }
-.ed { max-width: 860px; padding-bottom: 120px; }
+.ed { max-width: 860px; padding-bottom: calc(120px + var(--nl)); }
 .ed-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
 .ed-tabs .chip { font-size: 12px; cursor: pointer; }
 .ed-form { display: grid; gap: 18px; }
@@ -136,7 +136,7 @@ body.adm { min-height: 100vh; background: var(--bg); }
 
 .ed-bar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; gap: 12px; align-items: center; justify-content: flex-end;
-  padding: 12px max(var(--pad), calc((100vw - 860px) / 2)); background: var(--bg2); border-top: 2px solid var(--line);
+  padding: 12px max(var(--pad), calc((100vw - 860px) / 2)) calc(12px + var(--nl)); background: var(--bg2); border-top: 2px solid var(--line);
 }
 .ed-state { margin-right: auto; font-size: 13px; color: var(--muted); }
 .ed-state.warn { color: #FFC24B; }

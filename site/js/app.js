@@ -260,6 +260,28 @@ async function loadContent() {
     b.addEventListener('click', () => scrollTo({ top: 0, behavior: motion() ? 'smooth' : 'auto' }));
   })();
 
+  /* ---------------- selo "Powered by Netlify" ----------------
+     No plano gratuito a Netlify fixa um selo no canto inferior direito.
+     Medimos a altura dele (--nl) para a barra do orçamento, o botão de topo
+     e o fim da página ficarem acima/fora dele, sem nada escondido por baixo. */
+  (function netlifyBadge() {
+    let ro = null, cur = null;
+    const fit = () => {
+      const h = cur && cur.isConnected && cur.offsetWidth ? Math.ceil(cur.getBoundingClientRect().height) : 0;
+      root.style.setProperty('--nl', h + 'px');
+      root.classList.toggle('has-nl', h > 0);
+    };
+    const watch = () => {
+      const f = document.getElementById('nl-badge-frame');
+      if (f === cur) return;
+      ro && ro.disconnect(); cur = f;
+      if (f && 'ResizeObserver' in window) { ro = new ResizeObserver(fit); ro.observe(f); }
+      fit();
+    };
+    new MutationObserver(watch).observe(document.body, { childList: true });
+    watch();
+  })();
+
   /* ---------------- tema e animações ---------------- */
   (function prefs() {
     const tb = $('#themeBtn'), mb = $('#motionBtn');
