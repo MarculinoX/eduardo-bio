@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Eduardo Marculino — Web &amp; Social Design</title>
+  <meta name="description" content="Seu negócio merece ser encontrado. Landing pages, sites e soluções digitais + tráfego pago que traz clientes. Monte o orçamento do seu site em tempo real.">
+  <meta name="theme-color" content="#0B0F1A">
+  <meta property="og:title" content="Eduardo Marculino — Web & Social Design">
+  <meta property="og:description" content="Monte seu site peça por peça e veja o valor na hora.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%230B0F1A'/%3E%3Cpath d='M1 1h3v1H2v1h2v1H2v1h2v1H1z' fill='%23EEF1F8'/%3E%3Cpath d='M5 1h1v1h1v5H6V2H5z' fill='%2300E57A'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Pixelify+Sans:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    /* aplica tema e animações salvos antes de pintar a tela (evita "piscar") */
+    (function () {
+      try {
+        var d = document.documentElement;
+        d.dataset.theme = localStorage.getItem('em-theme') || 'dark';
+        /* animações sempre ligadas ao abrir: ignora a configuração de "reduzir
+           movimento" do sistema e escolhas salvas antes. O botão ✦ desliga só
+           durante a visita. */
+        d.dataset.motion = 'on';
+        localStorage.removeItem('em-motion');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <canvas id="field" aria-hidden="true"></canvas>
+
+  <!-- ===== TOPO ===== -->
+  <header class="topbar">
+    <a href="#top" class="brand" aria-label="Eduardo Marculino — início">
+      <svg class="logo" data-logo viewBox="0 0 37 14" shape-rendering="crispEdges" aria-hidden="true"></svg>
+    </a>
+    <nav class="nav">
+      <a href="#portfolio">portfólio</a>
+      <a href="#orcamento">orçamento</a>
+      <a href="#processo">processo</a>
+    </nav>
+    <span class="status"><i></i><span>agenda aberta</span></span>
+    <div class="prefs">
+      <button type="button" class="pref" id="themeBtn" aria-label="Alternar tema claro/escuro" title="Tema claro/escuro"><span class="ic-theme" aria-hidden="true"></span></button>
+      <button type="button" class="pref" id="motionBtn" aria-label="Ativar/desativar animações" title="Animações"><span class="ic-motion" aria-hidden="true">✦</span></button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <div class="hero-text">
+        <pre class="boot" id="boot" aria-hidden="true"></pre>
+        <h1>
+          <span class="h-small">Seu negócio merece ser encontrado.</span>
+          Mas ele está sendo <em>escolhido?</em>
+        </h1>
+        <p class="lead">Sou o <strong>Eduardo Marculino</strong>. Crio landing pages, sites e soluções digitais — e faço o tráfego pago que leva clientes até eles.</p>
+        <div class="cta-row">
+          <a class="btn" href="#orcamento">Montar meu site <span aria-hidden="true">▸</span></a>
+          <a class="btn ghost" data-wa="Olá, Eduardo! Vim pelo seu Instagram e quero conversar sobre um projeto." href="#">Chamar no WhatsApp</a>
+        </div>
+        <ul class="quick">
+          <li><a href="#portfolio"><b>01</b> ver portfólio</a></li>
+          <li><a href="#orcamento"><b>02</b> calcular orçamento</a></li>
+          <li><a data-ig href="#"><b>03</b> @eduardomarculinox</a></li>
+        </ul>
+      </div>
+
+      <div class="hero-visual">
+        <figure class="photo notch">
+          <img src="assets/eduardo.jpg" alt="Eduardo Marculino" onerror="this.remove()">
+          <figcaption class="photo-fallback">[ foto do Eduardo ]</figcaption>
+          <div class="scan" aria-hidden="true"></div>
+        </figure>
+        <div class="sticker s1">web design</div>
+        <div class="sticker s2">social design</div>
+        <div class="sticker s3">
+          <span class="px">CARREGANDO <b id="heroPct">0</b>%</span>
+          <span class="bar" id="heroBar"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAIXA ===== -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>LANDING PAGES</span><i>✦</i><span>SITES</span><i>✦</i><span>TRÁFEGO PAGO</span><i>✦</i><span>SOLUÇÕES DIGITAIS</span><i>✦</i><span>DESIGN DE REDES SOCIAIS</span><i>✦</i><span>GOOGLE MEU NEGÓCIO</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ===== SERVIÇOS ===== -->
+    <section class="block" id="servicos">
+      <header class="sec-head">
+        <p class="kicker">// 01 o que eu faço</p>
+        <h2>Design que trabalha<br>enquanto você atende.</h2>
+      </header>
+      <div class="services">
+        <article class="svc notch reveal">
+          <span class="svc-ico px">&lt;/&gt;</span>
+          <h3>Sites &amp; landing pages</h3>
+          <p>Páginas rápidas, bonitas no celular e pensadas para levar o visitante até o botão de contato.</p>
+          <a href="#orcamento" class="link">montar o meu →</a>
+        </article>
+        <article class="svc notch reveal">
+          <span class="svc-ico px">↗</span>
+          <h3>Tráfego pago</h3>
+          <p>Anúncios no Instagram, Facebook e Google que levam as pessoas certas até a sua página — e viram clientes.</p>
+          <a href="#" data-wa="Olá, Eduardo! Quero saber mais sobre tráfego pago para o meu negócio." class="link">quero clientes →</a>
+        </article>
+        <article class="svc notch reveal">
+          <span class="svc-ico px">⌕</span>
+          <h3>Presença no Google</h3>
+          <p>Perfil no Google Meu Negócio e SEO básico para você aparecer quando alguém procura pelo que você vende.</p>
+          <a href="#" data-wa="Olá, Eduardo! Quero aparecer no Google. Pode me ajudar?" class="link">quero aparecer →</a>
+        </article>
+        <article class="svc notch reveal">
+          <span class="svc-ico px">▦</span>
+          <h3>Artes para redes sociais</h3>
+          <p>Posts, carrosséis e stories com identidade, para seu perfil passar confiança antes da primeira mensagem.</p>
+          <a href="#portfolio" class="link">ver artes →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== PORTFÓLIO ===== -->
+    <section class="block" id="portfolio">
+      <header class="sec-head row">
+        <div>
+          <p class="kicker">// 02 portfólio</p>
+          <h2>Trabalhos recentes</h2>
+        </div>
+        <div class="filters" role="tablist" aria-label="Filtrar portfólio">
+          <button class="chip on" data-filter="all" role="tab" aria-selected="true">tudo</button>
+          <button class="chip" data-filter="social" role="tab" aria-selected="false">social</button>
+          <button class="chip" data-filter="site" role="tab" aria-selected="false">sites</button>
+        </div>
+      </header>
+      <div class="pf-grid" id="pfGrid"></div>
+    </section>
+
+    <!-- ===== ORÇAMENTO ===== -->
+    <section class="block builder" id="orcamento">
+      <header class="sec-head">
+        <p class="kicker">// 03 monte seu site</p>
+        <h2>Escolha as peças.<br><em>Veja seu site nascer.</em></h2>
+        <p class="sub">Adicione seções e funcionalidades como num carrinho. A prévia se monta ao lado e o valor atualiza na hora.</p>
+      </header>
+
+      <div class="b-wrap">
+        <!-- opções -->
+        <div class="b-options" id="bOptions">
+          <div class="step">
+            <h3 class="step-t"><span class="px">01</span> Tipo de projeto</h3>
+            <div class="types" id="optTypes"></div>
+          </div>
+
+          <div class="step">
+            <h3 class="step-t"><span class="px">02</span> Personalize a prévia</h3>
+            <div class="perso">
+              <label class="field">
+                <span>nome do seu negócio</span>
+                <input id="bizName" type="text" maxlength="28" placeholder="Ex.: Studio Aurora" autocomplete="organization">
+              </label>
+              <div class="field">
+                <span>cor da marca</span>
+                <div class="swatches" id="optPalette"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="step">
+            <h3 class="step-t"><span class="px">03</span> Seções da página</h3>
+            <div id="optPages"></div>
+            <div class="sections" id="optSections"></div>
+          </div>
+
+          <div class="step">
+            <h3 class="step-t"><span class="px">04</span> Funcionalidades</h3>
+            <div class="toggles" id="optFeatures"></div>
+          </div>
+
+          <div class="step">
+            <h3 class="step-t"><span class="px">05</span> Extras</h3>
+            <div class="toggles" id="optExtras"></div>
+          </div>
+
+          <div class="step summary" id="summary">
+            <h3 class="step-t"><span class="px">06</span> Seu orçamento</h3>
+            <div class="receipt notch" id="receipt"></div>
+            <form class="send" id="sendForm">
+              <label class="field">
+                <span>seu nome</span>
+                <input id="clientName" type="text" required maxlength="40" placeholder="Como posso te chamar?" autocomplete="name">
+              </label>
+              <label class="field">
+                <span>algo mais que eu deva saber? (opcional)</span>
+                <textarea id="clientNote" rows="2" maxlength="300" placeholder="Prazo, referências, ideias..."></textarea>
+              </label>
+              <div class="cta-row">
+                <button class="btn" type="submit">Enviar pelo WhatsApp <span aria-hidden="true">▸</span></button>
+                <button class="btn ghost" type="button" id="resetBtn">recomeçar</button>
+              </div>
+              <p class="fine">Valores são uma estimativa inicial. O orçamento final é confirmado depois de uma conversa rápida sobre o seu projeto.</p>
+            </form>
+          </div>
+        </div>
+
+        <!-- prévia -->
+        <aside class="b-preview" id="bPreview" aria-label="Prévia do site">
+          <div class="pv-head">
+            <div class="price-box">
+              <span class="px lbl">ESTIMATIVA</span>
+              <strong class="price" id="pvPrice">R$ 0</strong>
+              <span class="inst" id="pvInst"></span>
+            </div>
+            <div class="pv-meta">
+              <span class="px lbl">PRAZO</span>
+              <strong id="pvDays">—</strong>
+            </div>
+            <button class="pv-close" id="pvClose" aria-label="Fechar prévia">✕</button>
+          </div>
+
+          <div class="load">
+            <span class="px">MONTANDO <b id="pvPct">0</b>%</span>
+            <span class="bar" id="pvBar"></span>
+          </div>
+
+          <div class="device-toggle" role="group" aria-label="Dispositivo da prévia">
+            <button class="chip on" data-device="desktop">▭ computador</button>
+            <button class="chip" data-device="mobile">▯ celular</button>
+          </div>
+
+          <div class="browser" id="browser">
+            <div class="br-bar">
+              <i></i><i></i><i></i>
+              <span class="url" id="pvUrl">seunegocio.com.br</span>
+            </div>
+            <div class="serp" id="pvSerp" hidden></div>
+            <div class="br-body" id="pvBody"></div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- barra fixa (mobile) -->
+      <div class="cartbar" id="cartbar">
+        <div>
+          <span class="px lbl">ESTIMATIVA</span>
+          <strong id="cbPrice">R$ 0</strong>
+        </div>
+        <button class="btn small" id="cbPreview" type="button">ver prévia</button>
+        <a class="btn small ghost" href="#summary">finalizar</a>
+      </div>
+    </section>
+
+    <!-- ===== PROCESSO ===== -->
+    <section class="block" id="processo">
+      <header class="sec-head">
+        <p class="kicker">// 04 como funciona</p>
+        <h2>Do clique ao site no ar<br>em 4 fases.</h2>
+      </header>
+      <ol class="levels">
+        <li class="reveal"><span class="px">FASE 1</span><h3>Briefing</h3><p>Você monta o orçamento aqui e a gente alinha os detalhes no WhatsApp.</p></li>
+        <li class="reveal"><span class="px">FASE 2</span><h3>Design</h3><p>Você aprova o visual antes de uma linha de código ser escrita.</p></li>
+        <li class="reveal"><span class="px">FASE 3</span><h3>Desenvolvimento</h3><p>Seu site ganha vida: rápido, responsivo e pronto para converter.</p></li>
+        <li class="reveal"><span class="px">FASE 4</span><h3>No ar</h3><p>Publicação, testes e orientação para você usar sem dor de cabeça.</p></li>
+      </ol>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="block faq-sec" id="faq">
+      <header class="sec-head">
+        <p class="kicker">// 05 dúvidas</p>
+        <h2>Perguntas frequentes</h2>
+      </header>
+      <div class="faq">
+        <details><summary>O valor do orçamento é o valor final?</summary><p>É uma estimativa bem próxima. Depois de uma conversa rápida sobre o seu projeto, eu confirmo o valor e o prazo por escrito antes de começar.</p></details>
+        <details><summary>Preciso ter domínio e hospedagem?</summary><p>Não. Se você ainda não tem, posso cuidar disso para você — é só marcar o extra "Domínio + hospedagem" no orçamento.</p></details>
+        <details><summary>Vou conseguir alterar o site depois?</summary><p>Sim. Você pode contratar o painel para editar textos ou a manutenção mensal, e eu faço as atualizações por você.</p></details>
+        <details><summary>O site funciona bem no celular?</summary><p>Todo projeto é pensado primeiro para o celular, que é de onde vem a maior parte das visitas — principalmente de quem chega pelo Instagram.</p></details>
+        <details><summary>Você também faz as artes do Instagram?</summary><p>Faço. Posts, carrosséis e stories com a identidade do seu negócio. Me chama no WhatsApp para montarmos um pacote.</p></details>
+      </div>
+    </section>
+
+    <!-- ===== CTA FINAL ===== -->
+    <section class="final notch">
+      <svg class="logo big" data-logo viewBox="0 0 37 14" shape-rendering="crispEdges" aria-hidden="true"></svg>
+      <h2>Bora tirar seu projeto<br>da cabeça?</h2>
+      <div class="cta-row center">
+        <a class="btn" href="#orcamento">Montar orçamento <span aria-hidden="true">▸</span></a>
+        <a class="btn ghost" data-wa="Olá, Eduardo! Quero tirar um projeto do papel." href="#">Falar agora</a>
+      </div>
+      <p class="term-line">&gt; ola_mundo<span class="cursor"></span></p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>© <span id="year"></span> Eduardo Marculino // web &amp; social design</span>
+    <span><a data-ig href="#">instagram</a> · <a data-wa="Olá, Eduardo!" href="#">whatsapp</a></span>
+  </footer>
+
+  <!-- voltar ao topo -->
+  <button type="button" class="to-top" id="toTop" aria-label="Voltar ao topo" title="Voltar ao topo"><span aria-hidden="true"></span></button>
+
+  <!-- visualizador de sites do portfólio -->
+  <div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="vwTitle">
+    <div class="vw-win">
+      <header class="vw-bar">
+        <span class="vw-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="px vw-name">VISUALIZADOR.EXE <b id="vwCount">01/01</b></span>
+        <div class="vw-devices" role="group" aria-label="Dispositivo">
+          <button type="button" class="chip on" data-vdev="desktop" aria-pressed="true"><span aria-hidden="true">▭</span> desktop</button>
+          <button type="button" class="chip" data-vdev="mobile" aria-pressed="false"><span aria-hidden="true">▯</span> mobile</button>
+        </div>
+        <button type="button" class="vw-x" aria-label="Fechar visualizador">✕</button>
+      </header>
+      <div class="vw-main">
+        <aside class="vw-info">
+          <p class="px vw-tag" id="vwTag"></p>
+          <h3 id="vwTitle"></h3>
+          <p class="vw-desc" id="vwDesc"></p>
+          <ul class="vw-meta" id="vwMeta"></ul>
+          <div class="vw-actions">
+            <a class="btn small" id="vwWa" href="#orcamento">quero um assim ▸</a>
+            <a class="btn small ghost" id="vwOpen" href="#" target="_blank" rel="noopener">abrir site ↗</a>
+          </div>
+          <div class="vw-modes" id="vwModes" role="group" aria-label="Forma de visualização" hidden>
+            <button type="button" class="chip on" data-vview="video" aria-pressed="true">▶ animação</button>
+            <button type="button" class="chip" data-vview="shots" aria-pressed="false">↕ página inteira</button>
+          </div>
+          <div class="vw-nav">
+            <button type="button" class="chip" data-vgo="-1" aria-label="Projeto anterior">◂ anterior</button>
+            <button type="button" class="chip" data-vgo="1" aria-label="Próximo projeto">próximo ▸</button>
+          </div>
+          <p class="vw-keys"><kbd>D</kbd> desktop · <kbd>M</kbd> mobile · <kbd>←</kbd><kbd>→</kbd> navegar · <kbd>Esc</kbd> fechar</p>
+        </aside>
+        <div class="vw-stage" id="vwStage">
+          <div class="vw-device desktop" id="vwDevice">
+            <div class="vw-body">
+              <div class="vw-chrome"><i></i><i></i><i></i><span class="url" id="vwUrl"></span></div>
+              <div class="vw-notch" aria-hidden="true"></div>
+              <div class="vw-screen" id="vwScreen"></div>
+            </div>
+          </div>
+          <div class="vw-loading" id="vwLoading">
+            <span class="px">CARREGANDO PROJETO <b id="vwPct">0</b>%</span>
+            <span class="bar" id="vwBar"></span>
+            <small>Se o site não aparecer, use “abrir site ↗”.</small>
+          </div>
+          <div class="vw-wipe" id="vwWipe" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- lightbox -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lb-close" aria-label="Fechar">✕</button>
+    <img alt="">
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

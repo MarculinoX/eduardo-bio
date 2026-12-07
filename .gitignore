@@ -1,0 +1,12 @@
+# referência de identidade visual (arquivo de trabalho, não vai para o site)
+id-visual/
+
+# sistema / editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.claude/
+
+# Netlify CLI
+.netlify/

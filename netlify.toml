@@ -1,0 +1,27 @@
+# Site estático: sem etapa de build, publica a pasta raiz.
+[build]
+  publish = "."
+  command = ""
+
+# Segurança básica
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Imagens do portfólio: cache longo (troque o nome do arquivo ao atualizar)
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+# CSS e JS: sempre revalida, para mudanças aparecerem logo após o deploy
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
